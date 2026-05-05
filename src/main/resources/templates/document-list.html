@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Uploaded Documents')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container-fluid app-shell">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+
+        <main class="col-lg-10 p-4">
+            <h1 class="h3 mb-1">Uploaded Documents</h1>
+            <p class="text-muted">Review and download uploaded accreditation evidence.</p>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <p th:if="${#lists.isEmpty(documents)}" class="text-muted mb-0">No documents uploaded.</p>
+
+                    <div class="table-responsive" th:if="${!#lists.isEmpty(documents)}">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Criteria</th>
+                                <th>Uploaded By</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="document : ${documents}">
+                                <td th:text="${document.name}">Document name</td>
+                                <td th:text="${document.criteria.title}">Criteria title</td>
+                                <td th:text="${document.uploadedByUsername}">Username</td>
+                                <td class="text-end">
+                                    <a class="btn btn-outline-primary btn-sm"
+                                       th:href="@{/admin/documents/{id}/download(id=${document.id})}">Download</a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

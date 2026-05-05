@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container py-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h1 class="h4">Admin Dashboard</h1>
+            <p class="text-muted mb-0">Use <a th:href="@{/admin/dashboard}">the main dashboard</a> for current stats.</p>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

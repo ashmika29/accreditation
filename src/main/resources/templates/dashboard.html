@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${stats.title})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container-fluid app-shell">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+
+        <main class="col-lg-10 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h1 class="h3 mb-1" th:text="${stats.title}">Dashboard</h1>
+                    <p class="text-muted mb-0" th:text="${adminView ? 'System administration overview' : 'Your submission status and personal progress'}"></p>
+                </div>
+                <a th:if="${adminView}" class="btn btn-primary" th:href="@{/admin/reports/accreditation}">Download PDF Report</a>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6 col-xl">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="text-muted small">Total Criteria</div>
+                            <div class="h3 mb-0" th:text="${stats.totalCriteria}">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="text-muted small">Submitted</div>
+                            <div class="h3 mb-0" th:text="${stats.submittedCount}">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="text-muted small">Pending</div>
+                            <div class="h3 mb-0" th:text="${stats.pendingCount}">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="text-muted small">Approved</div>
+                            <div class="h3 mb-0" th:text="${stats.approvedCount}">0</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="text-muted small">Rejected</div>
+                            <div class="h3 mb-0" th:text="${stats.rejectedCount}">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-xl-8">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-white">Completion by Criteria</div>
+                        <div class="card-body">
+                            <canvas id="criteriaChart" height="120"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-white">Submitted vs Pending</div>
+                        <div class="card-body">
+                            <canvas id="submissionChart" height="180"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">Progress Details</div>
+                <div class="card-body">
+                    <p th:if="${#lists.isEmpty(stats.criteriaProgress)}" class="text-muted mb-0">No criteria available.</p>
+                    <div class="table-responsive" th:if="${!#lists.isEmpty(stats.criteriaProgress)}">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                            <tr>
+                                <th>Criteria</th>
+                                <th>Completion</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="progress : ${stats.criteriaProgress}">
+                                <td th:text="${progress.criteriaTitle}">Criteria</td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar"
+                                             th:style="'width: ' + ${progress.completionPercentage} + '%'"
+                                             th:text="${progress.completionPercentage + '%'}">0%</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge text-bg-secondary" th:text="${progress.statusLabel}">Pending</span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:inline="javascript">
+    const criteriaLabels = /*[[${chartLabels}]]*/ [];
+    const criteriaValues = /*[[${chartValues}]]*/ [];
+    const submissionLabels = /*[[${submissionLabels}]]*/ [];
+    const submissionValues = /*[[${submissionValues}]]*/ [];
+
+    new Chart(document.getElementById('criteriaChart'), {
+        type: 'bar',
+        data: {
+            labels: criteriaLabels,
+            datasets: [{
+                label: 'Completion %',
+                data: criteriaValues,
+                backgroundColor: '#0d6efd'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('submissionChart'), {
+        type: 'doughnut',
+        data: {
+            labels: submissionLabels,
+            datasets: [{
+                data: submissionValues,
+                backgroundColor: ['#198754', '#ffc107']
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Audit View')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container-fluid app-shell">
+    <div class="row">
+        <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+
+        <main class="col-lg-10 p-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h1 class="h3 mb-1">Audit View</h1>
+                    <p class="text-muted mb-0">Auditor workspace is ready for review features.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>
